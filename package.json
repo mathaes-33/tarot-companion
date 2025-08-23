@@ -4,8 +4,9 @@
   "description": "A calm, sacred, journal-like app for daily Tarot.",
   "private": true,
   "scripts": {
-    "start": "serve -l 3000 .",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
   },
   "keywords": [
     "tarot",
@@ -14,8 +15,16 @@
     "journal"
   ],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
   "devDependencies": {
-    "serve": "^14.2.3"
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.0",
+    "@vitejs/plugin-react": "^4.0.0"
   }
 }
