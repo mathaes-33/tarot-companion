@@ -32,14 +32,22 @@ const CalendarView: React.FC = () => {
 
     // Current month's days
     const today = new Date();
-    const todayStr = today.toISOString().slice(0, 10);
+    const todayYear = today.getFullYear();
+    const todayMonth = today.getMonth();
+    const todayDay = today.getDate();
+
+    const date = new Date(year, month, 1);
+    const monthStr = String(month + 1).padStart(2, '0');
+    const yearStr = String(year);
+
     for (let day = 1; day <= daysInMonth; day++) {
-      const date = new Date(year, month, day);
-      const dateStr = date.toISOString().slice(0, 10);
+      const dateStr = `${yearStr}-${monthStr}-${String(day).padStart(2, '0')}`;
+      date.setDate(day);
+
       grid.push({
         day,
         isCurrentMonth: true,
-        isToday: dateStr === todayStr,
+        isToday: year === todayYear && month === todayMonth && day === todayDay,
         dateStr: dateStr,
         hasReading: readingDates.has(dateStr),
         holiday: getWheelHoliday(date),
