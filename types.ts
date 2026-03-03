@@ -60,6 +60,16 @@ export interface AppSettings {
 
 export type View = 'home' | 'journal' | 'calendar' | 'settings';
 
+export interface CalendarCell {
+  day: number;
+  isCurrentMonth: boolean;
+  isToday?: boolean;
+  dateStr?: string;
+  hasReading?: boolean;
+  holiday?: string | null;
+  phase?: string;
+}
+
 export type ManualCardState = {
   cardId: string;
   reversed: boolean;
