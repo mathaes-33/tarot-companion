@@ -8,6 +8,7 @@ import { useSettingsStore } from '../../store/settingsStore';
 import { useUiStore } from '../../store/uiStore';
 import { TAROT_DECK } from '../../data/cards';
 import { SPREADS } from '../../data/spreads';
+import { getRandomInt, getRandomBoolean } from '../../lib/crypto';
 import { getSpreadInterpretation, identifyCardFromImage, generateCardImage } from '../../services/geminiService';
 import Spinner from '../Spinner';
 import ReadingSetup from '../home/ReadingSetup';
@@ -152,11 +153,11 @@ const HomeView: React.FC = () => {
       const cards: DrawnCard[] = [];
       for (let i = 0; i < selectedSpread.cardCount; i++) {
         if (deckCopy.length === 0) break;
-        const randomIndex = Math.floor(Math.random() * deckCopy.length);
+        const randomIndex = getRandomInt(deckCopy.length);
         const card = deckCopy.splice(randomIndex, 1)[0];
         cards.push({
           card,
-          reversed: settings.includeReversals && Math.random() < 0.3,
+          reversed: settings.includeReversals && getRandomBoolean(0.3),
           position: selectedSpread.positions[i].title,
         });
       }
