@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { useAlmanac } from '../../hooks/useAlmanac';
 import { getWheelHoliday, getLunarPhase } from '../../lib/almanac';
 import { useJournalStore } from '../../store/journalStore';
+import { CalendarCell } from '../../types';
 import { LunarPhaseIcon, SabbatIcon } from '../icons/AlmanacIcons';
 
 const CalendarView: React.FC = () => {
@@ -19,7 +20,7 @@ const CalendarView: React.FC = () => {
     const daysInMonth = lastDayOfMonth.getDate();
     const startDayOfWeek = firstDayOfMonth.getDay(); // 0=Sun, 1=Mon...
 
-    const grid: any[] = [];
+    const grid: CalendarCell[] = [];
     
     // Previous month's padding
     const prevMonthLastDay = new Date(year, month, 0).getDate();
