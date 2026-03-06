@@ -1,5 +1,5 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
-import { DrawnCard, AlmanacInfo, Interpretation } from '../types';
+import { type DrawnCard, type AlmanacInfo, type Interpretation } from '../types.ts';
 
 if (!process.env.API_KEY) {
   // Use a more visible error in the console, but avoid crashing the app.
