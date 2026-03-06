@@ -13,9 +13,29 @@ export const useJournalStore = create<JournalState>()(
   persist(
     (set) => ({
       entries: [],
-      addEntry: (entry) => set((state) => ({ 
-        entries: [entry, ...state.entries].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()) 
-      })),
+      addEntry: (entry) => set((state) => {
+        const newTime = new Date(entry.createdAt).getTime();
+        let left = 0;
+        let right = state.entries.length - 1;
+
+        while (left <= right) {
+          const mid = Math.floor((left + right) / 2);
+          const midTime = new Date(state.entries[mid].createdAt).getTime();
+
+          if (midTime === newTime) {
+            left = mid;
+            break;
+          } else if (midTime < newTime) {
+            right = mid - 1;
+          } else {
+            left = mid + 1;
+          }
+        }
+
+        const newEntries = [...state.entries];
+        newEntries.splice(left, 0, entry);
+        return { entries: newEntries };
+      }),
       setEntries: (entries) => set({ entries }),
     }),
     {
