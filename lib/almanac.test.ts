@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert';
-import { getWheelHoliday } from './almanac.ts';
+import { getWheelHoliday, getSeason } from './almanac.ts';
 
 test('getWheelHoliday identifies all eight Sabbats', () => {
   const tests = [
@@ -38,4 +38,31 @@ test('getWheelHoliday uses current date by default', () => {
   // but we can at least verify it returns a string or null.
   const result = getWheelHoliday();
   assert.ok(result === null || typeof result === 'string');
+});
+
+test('getSeason identifies correct season for each month', () => {
+  const tests = [
+    { month: 0, expected: 'Winter', label: 'January' },
+    { month: 1, expected: 'Winter', label: 'February' },
+    { month: 2, expected: 'Spring', label: 'March' },
+    { month: 3, expected: 'Spring', label: 'April' },
+    { month: 4, expected: 'Spring', label: 'May' },
+    { month: 5, expected: 'Summer', label: 'June' },
+    { month: 6, expected: 'Summer', label: 'July' },
+    { month: 7, expected: 'Summer', label: 'August' },
+    { month: 8, expected: 'Autumn', label: 'September' },
+    { month: 9, expected: 'Autumn', label: 'October' },
+    { month: 10, expected: 'Autumn', label: 'November' },
+    { month: 11, expected: 'Winter', label: 'December' },
+  ];
+
+  for (const t of tests) {
+    const date = new Date(2024, t.month, 15); // Use mid-month to avoid any timezone edge cases
+    assert.strictEqual(getSeason(date), t.expected, `Should return ${t.expected} for ${t.label}`);
+  }
+});
+
+test('getSeason uses current date by default', () => {
+  const result = getSeason();
+  assert.ok(['Winter', 'Spring', 'Summer', 'Autumn'].includes(result));
 });

@@ -1,4 +1,3 @@
-
 export function getLunarPhase(date: Date = new Date()): string {
   const synodic = 29.530588; // days
   const knownNewMoon = new Date('2024-01-11T11:57:00Z').getTime();
