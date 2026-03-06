@@ -2,6 +2,8 @@ import React, { useState, useRef } from 'react';
 import type { AppSettings, Spread, TarotCard, ManualCardState } from '../../types';
 import { CameraIcon, MicIcon, PhotoIcon } from '../icons/NavIcons';
 
+type InputMethod = 'digital' | 'manual' | 'photo' | 'voice';
+
 interface InputMethodSelectorProps {
   selectedSpread: Spread;
   handleDigitalDraw: () => void;
@@ -29,10 +31,10 @@ const InputMethodSelector: React.FC<InputMethodSelectorProps> = ({
   settings,
   handleFileSelected,
 }) => {
-  const [inputMethod, setInputMethod] = useState<'digital' | 'manual' | 'photo' | 'voice'>('digital');
+  const [inputMethod, setInputMethod] = useState<InputMethod>('digital');
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const inputOptions = [
+  const inputOptions: { id: InputMethod; label: string }[] = [
     { id: 'digital', label: 'Digital Draw' },
     { id: 'manual', label: 'Manual Input' },
     { id: 'photo', label: 'From Photo' },
@@ -49,7 +51,7 @@ const InputMethodSelector: React.FC<InputMethodSelectorProps> = ({
           {inputOptions.map(opt => {
             const isDisabled = isMultiCardSpread && (opt.id === 'photo' || opt.id === 'voice');
             return (
-              <button key={opt.id} onClick={() => setInputMethod(opt.id as any)} disabled={isDisabled} className={`p-3 rounded-ui text-sm font-semibold transition-all duration-200 ease-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${inputMethod === opt.id ? 'bg-accent text-accent-dark shadow-md' : 'bg-border/50 hover:bg-border'} ${isDisabled ? 'opacity-50 cursor-not-allowed' : ''}`}>
+              <button key={opt.id} onClick={() => setInputMethod(opt.id)} disabled={isDisabled} className={`p-3 rounded-ui text-sm font-semibold transition-all duration-200 ease-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${inputMethod === opt.id ? 'bg-accent text-accent-dark shadow-md' : 'bg-border/50 hover:bg-border'} ${isDisabled ? 'opacity-50 cursor-not-allowed' : ''}`}>
                 {opt.label}
               </button>
             )
