@@ -3,6 +3,7 @@ import { useSettingsStore } from '../../store/settingsStore';
 import { useJournalStore } from '../../store/journalStore';
 import { useUiStore } from '../../store/uiStore';
 import type { AppSettings, JournalEntry } from '../../types';
+import { isValidJournalEntry } from '../../lib/validation';
 import ConfirmModal from '../ConfirmModal';
 
 const SettingsView: React.FC = () => {
@@ -88,13 +89,13 @@ const SettingsView: React.FC = () => {
         if (typeof text !== 'string') throw new Error("File could not be read");
         const importedEntries = JSON.parse(text);
         if (Array.isArray(importedEntries)) {
-          // A simple validation for the first entry
-          const firstEntry = importedEntries[0] as JournalEntry;
-          if (firstEntry && firstEntry.id && firstEntry.dateISO && firstEntry.drawnCards) {
+          // Validate every entry
+          const allValid = importedEntries.every(isValidJournalEntry);
+          if (allValid) {
              setEntries(importedEntries);
              showToast(`Successfully imported ${importedEntries.length} entries.`);
           } else {
-            throw new Error("File does not appear to be a valid journal backup.");
+            throw new Error("File does not appear to be a valid journal backup. One or more entries are malformed.");
           }
         } else {
           throw new Error("Invalid journal file format.");
