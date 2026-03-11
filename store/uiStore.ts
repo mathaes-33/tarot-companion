@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { View } from '../types';
+import { type View } from '../types.ts';
 
 interface UIState {
   activeView: View;
