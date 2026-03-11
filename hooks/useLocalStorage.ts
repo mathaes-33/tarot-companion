@@ -1,7 +1,6 @@
-
 import { useState, useEffect } from 'react';
 
-function getValue<T,>(key: string, initialValue: T | (() => T)): T {
+export function getValue<T,>(key: string, initialValue: T | (() => T)): T {
   const savedValue = localStorage.getItem(key);
   if (savedValue !== null) {
     try {
