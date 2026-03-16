@@ -14,7 +14,7 @@ export const useJournalStore = create<JournalState>()(
     (set) => ({
       entries: [],
       addEntry: (entry) => set((state) => ({ 
-        entries: [entry, ...state.entries].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()) 
+        entries: [entry, ...state.entries]
       })),
       setEntries: (entries) => set({ entries }),
     }),
