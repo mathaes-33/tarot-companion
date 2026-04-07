@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import type { DrawnCard, Interpretation, Spread } from '../../types';
 import Spinner from '../Spinner';
 
@@ -46,13 +46,8 @@ const ReadingResult: React.FC<ReadingResultProps> = ({
 }) => {
   const isLoading = interpretation === null;
 
-  return (
-    <section>
-      <div className="bg-surface rounded-card shadow-main p-6 space-y-6 card-border animate-fade-in">
-        <h2 className="text-3xl font-serif font-bold text-accent mb-2 text-center">{selectedSpread.name} Reading</h2>
-
-        <div className="grid gap-6" style={{ gridTemplateColumns: `repeat(auto-fit, minmax(180px, 1fr))` }}>
-          {drawnCards.map((dc, i) => (
+    const memoizedDrawnCards = useMemo(() => (
+    drawnCards.map((dc, i) => (
             <div key={i} className="text-center space-y-2 flex flex-col items-center opacity-0 animate-flip-in" style={{ animationDelay: `${i * 150}ms` }}>
               <h3 className="text-lg font-bold text-accent">{dc.position}</h3>
               {dc.imageUrl ? (
@@ -76,7 +71,16 @@ const ReadingResult: React.FC<ReadingResultProps> = ({
               <p className="font-semibold text-text">{dc.card.name}</p>
               <p className="text-sm text-sub">{dc.reversed ? '(Reversed)' : '(Upright)'}</p>
             </div>
-          ))}
+          ))
+  ), [drawnCards, handleSaveImage]);
+
+  return (
+    <section>
+      <div className="bg-surface rounded-card shadow-main p-6 space-y-6 card-border animate-fade-in">
+        <h2 className="text-3xl font-serif font-bold text-accent mb-2 text-center">{selectedSpread.name} Reading</h2>
+
+        <div className="grid gap-6" style={{ gridTemplateColumns: `repeat(auto-fit, minmax(180px, 1fr))` }}>
+          {memoizedDrawnCards}
         </div>
 
         {question && (
