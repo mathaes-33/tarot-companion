@@ -1,0 +1,27 @@
+--- components/views/JournalView.tsx
++++ components/views/JournalView.tsx
+@@ -8,13 +8,15 @@
+   const [searchTerm, setSearchTerm] = useState('');
+   const [expandedEntryId, setExpandedEntryId] = useState<string | null>(entries[0]?.id || null);
+
+-  const filteredEntries = useMemo(() => {
+-    if (!searchTerm) return entries;
+-    const lowercasedTerm = searchTerm.toLowerCase();
+-    return entries.filter(entry => {
++  const searchableEntries = useMemo(() => {
++    return entries.map(entry => {
+       const cardNames = entry.drawnCards.map(dc => dc.card.name).join(' ');
+       const content = `${entry.dateISO} ${entry.question || ''} ${cardNames} ${entry.impression} ${entry.interpretation.outer} ${entry.interpretation.inner} ${entry.interpretation.whispers.join(' ')}`;
+-      return content.toLowerCase().includes(lowercasedTerm);
++      return { entry, searchContent: content.toLowerCase() };
+     });
+-  }, [entries, searchTerm]);
++  }, [entries]);
++
++  const filteredEntries = useMemo(() => {
++    if (!searchTerm) return entries;
++    const lowercasedTerm = searchTerm.toLowerCase();
++    return searchableEntries.filter(s => s.searchContent.includes(lowercasedTerm)).map(s => s.entry);
++  }, [entries, searchableEntries, searchTerm]);
+
+   const toggleEntry = (id: string) => {
