@@ -89,8 +89,7 @@ const HomeView: React.FC = () => {
         }))
       );
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedSpreadId, availableDeck, resetState]);
+  }, [selectedSpread, availableDeck, resetState]);
   
   // This effect triggers when cards are drawn and ready for interpretation.
   useEffect(() => {
