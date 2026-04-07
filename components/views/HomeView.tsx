@@ -16,12 +16,15 @@ import InputMethodSelector from '../home/InputMethodSelector';
 import ReadingResult from '../home/ReadingResult';
 import CameraModal from '../home/CameraModal';
 
+const CARD_MAP = new Map<string, TarotCard>();
+TAROT_DECK.forEach(c => {
+  CARD_MAP.set(c.name.toLowerCase().replace(/[.,]/g, ''), c);
+});
+
 const findCardByName = (name: string): TarotCard | undefined => {
   if (!name) return undefined;
   const normalizedName = name.toLowerCase().trim().replace(/[.,]/g, '');
-  return TAROT_DECK.find(c =>
-    c.name.toLowerCase().replace(/[.,]/g, '') === normalizedName
-  );
+  return CARD_MAP.get(normalizedName);
 };
 
 const HomeView: React.FC = () => {
