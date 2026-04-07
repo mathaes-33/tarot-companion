@@ -23,7 +23,7 @@ const App: React.FC = () => {
     const checkTime = () => {
       const now = new Date();
       if (now.getHours() === hh && now.getMinutes() === mm) {
-        const hasDrawnToday = entries.some(e => e.dateISO === now.toISOString().slice(0, 10));
+        const hasDrawnToday = entries.length > 0 && entries[0].dateISO === now.toISOString().slice(0, 10);
         if (!hasDrawnToday) {
           const msg = 'The cards await. Time for your daily Tarot Companion reading.';
           if (Notification.permission === 'granted') {
